@@ -1,0 +1,122 @@
+/* Base Styles */
+.container {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: none;
+  border-color: #007bff;
+}
+
+.btn-primary {
+  width: 100%;
+  font-weight: 500;
+}
+
+.btn-outline-primary {
+  min-width: 100px;
+}
+
+h2 {
+  font-weight: 600;
+  color: #333;
+}
+
+h5 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.toast {
+  min-width: 250px;
+  border-radius: 8px;
+}
+
+.toast-body {
+  font-size: 0.95rem;
+}
+
+.position-fixed {
+  z-index: 9999;
+}
+
+/* 📱 Mobile Devices (max-width: 576px) */
+@media (max-width: 576px) {
+  .btn-primary {
+    font-size: 0.9rem;
+  }
+
+  .form-control,
+  .form-select {
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h5 {
+    font-size: 1rem;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group .form-control {
+    margin-bottom: 0.5rem;
+  }
+
+  .btn-outline-primary {
+    width: 100%;
+  }
+}
+
+/* 📲 Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  .form-control,
+  .form-select {
+    font-size: 0.95rem;
+  }
+
+  .btn-primary {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+}
+
+/* 💻 Small Desktops (max-width: 992px) */
+@media (max-width: 992px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h5 {
+    font-size: 1.1rem;
+  }
+}

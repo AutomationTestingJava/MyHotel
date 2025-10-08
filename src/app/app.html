@@ -1,0 +1,40 @@
+<!-- Favicon and Styles -->
+<link rel="icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+<!-- Sticky Responsive Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark custom-navbar sticky-top px-3">
+  <a class="navbar-brand" routerLink="/home">
+    <i class="fas fa-hotel me-2"></i> HotelDeluxe
+  </a>
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarNav"
+    aria-controls="navbarNav"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+    <ul class="navbar-nav text-center text-lg-start">
+      <li class="nav-item"><a class="nav-link" routerLink="/home"><i class="fas fa-home me-1"></i> Home</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/about"><i class="fas fa-user-friends me-1"></i> About Us</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/services"><i class="fas fa-concierge-bell me-1"></i> Services</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/views"><i class="fas fa-book me-1"></i> View Hotel Details</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/rooms"><i class="fas fa-bed me-1"></i> Rooms</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/login"><i class="fas fa-sign-in-alt me-1"></i> Login</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/register"><i class="fas fa-user-plus me-1"></i> Register</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Angular Router Outlet -->
+<router-outlet></router-outlet>
+
+<!-- Bootstrap JS Bundle (for toggler functionality) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

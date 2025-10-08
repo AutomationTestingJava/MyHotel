@@ -1,0 +1,53 @@
+<div class="container">
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+    <h2>Sign Up</h2>
+
+    <div class="input-group">
+      <label>Name</label>
+      <input formControlName="name" type="text" placeholder="Enter your name" />
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input formControlName="email" type="email" placeholder="Enter your email" />
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <div class="password-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'" 
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+        <fa-icon
+          [icon]="showPassword ? faEyeSlash : faEye"
+          class="eye-icon"
+          (click)="togglePassword()"
+        ></fa-icon>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Confirm Password</label>
+      <div class="password-wrapper">
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+        />
+        <fa-icon
+          [icon]="showConfirmPassword ? faEyeSlash : faEye"
+          class="eye-icon"
+          (click)="toggleConfirmPassword()"
+        ></fa-icon>
+      </div>
+    </div>
+
+    <button type="submit">Register</button>
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/login" href="/login">Login</a>
+    </p>
+  </form>
+</div>

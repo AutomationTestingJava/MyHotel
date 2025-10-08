@@ -1,0 +1,36 @@
+<section class="search-section">
+  <div class="search-container">
+    <h2>🔍 Search Hotels</h2>
+
+    <div class="search-bar">
+      <input
+        [(ngModel)]="keyword"
+        placeholder="Enter hotel name or location (Like Mumbai,Pune,Goa,Chennai,Banglore)"
+        class="search-input"
+      />
+      <button (click)="onSearch()" class="search-button">Search</button>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">Searching hotels...</div>
+    <div *ngIf="!isLoading && hotels.length === 0" class="no-results">
+      No hotels found.
+    </div>
+
+    <div *ngIf="hotels.length" class="hotel-grid">
+      <div *ngFor="let hotel of hotels" class="hotel-card">
+        <img [src]="hotel.imageUrl" [alt]="hotel.name" class="hotel-image" />
+        <div class="hotel-details">
+          <h3>{{ hotel.name }}</h3>
+          <p>📍 {{ hotel.location }}</p>
+          <p>💰 ₹{{ hotel.pricePerNight }} per night</p>
+          <p>🛏️ {{ hotel.availableRooms }} rooms available</p>
+          <p><strong>Rating:</strong>
+            <span class="text-warning">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </span> (4.5)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

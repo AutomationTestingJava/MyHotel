@@ -1,0 +1,39 @@
+<div class="container">
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+    <h2>Login</h2>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input formControlName="email" type="email" placeholder="Enter your email" />
+      <div class="error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+        Enter a valid email
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <div class="password-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+        <fa-icon
+          [icon]="showPassword ? faEyeSlash : faEye"
+          class="eye-icon"
+          (click)="togglePassword()"
+        ></fa-icon>
+      </div>
+      <div class="error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+        Password is required
+      </div>
+    </div>
+
+    <button type="submit">Login</button>
+    <p class="signup-link">
+      Don't have an account?
+      <a routerLink="/register">Sign Up</a>
+    </p>
+  </form>
+
+</div>

@@ -1,0 +1,37 @@
+.container
+{
+    background-image: url('assets/images/bg1.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+   text-align: center;
+   color: #f8f4f4;
+}
+.about-us {
+  
+
+  h2, h4 {
+    font-weight: 600;
+  }
+
+  .features i {
+    color: #007bff;
+  }
+
+  .features h5 {
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+
+  .intro p {
+    font-size: 1.2rem;
+  }
+
+  
+
+
+
+
+
+
+
+}

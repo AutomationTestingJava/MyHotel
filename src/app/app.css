@@ -1,0 +1,152 @@
+/* Base Navbar Styling */
+.navbar {
+  padding: 0.5rem 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Brand Styling */
+.navbar-brand {
+  font-weight: 600;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffc107 !important;
+
+  i {
+    font-size: 1.4rem;
+  }
+}
+
+/* Nav Links */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1rem;
+  margin-right: 1rem;
+  color: #f8f9fa !important;
+  transition: color 0.3s ease;
+
+  i {
+    font-size: 1rem;
+  }
+
+  &:hover {
+    color: #ffc107 !important;
+  }
+
+  &.active {
+    color: #ffc107 !important;
+    font-weight: 500;
+  }
+}
+
+/* Toggler Button */
+.navbar-toggler {
+  border: none;
+  outline: none;
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+/* Collapse Animation */
+.collapse:not(.show) {
+  transition: height 0.3s ease;
+}
+
+/* ========================= */
+/* 📱 Media Queries Section */
+/* ========================= */
+
+/* Extra Small Devices (<300px) */
+@media (max-width: 299.98px) {
+  .navbar-brand {
+    font-size: 1.2rem;
+
+    i {
+      font-size: 1rem;
+    }
+  }
+
+  .nav-link {
+    font-size: 0.75rem;
+    margin-right: 0.5rem;
+  }
+
+  .navbar-nav {
+    .nav-item {
+      margin-bottom: 0.3rem;
+    }
+  }
+}
+
+/* Small Devices (300px to 575px) */
+@media (min-width: 300px) and (max-width: 575.98px) {
+  .navbar-brand {
+    font-size: 1.4rem;
+
+    i {
+      font-size: 1.2rem;
+    }
+  }
+
+  .navbar-nav {
+    margin-top: 1rem;
+    text-align: center;
+
+    .nav-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      margin-right: 0;
+    }
+  }
+}
+
+/* Medium Devices (576px to 767px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .navbar-nav {
+    margin-top: 1rem;
+    text-align: center;
+
+    .nav-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* Custom Mid-Range Devices (768px to 1000px) */
+@media (min-width: 768px) and (max-width: 999.98px) {
+  .navbar-nav {
+    .nav-link {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+/* Custom Large Devices (1000px to 1199px) */
+@media (min-width: 1000px) and (max-width: 1199.98px) {
+  .navbar-nav {
+    .nav-link {
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Extra Large Devices (≥1200px) */
+@media (min-width: 1200px) {
+  .navbar-nav {
+    .nav-link {
+      font-size: 1rem;
+    }
+  }
+}

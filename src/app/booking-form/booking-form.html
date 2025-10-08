@@ -1,0 +1,15 @@
+<div class="booking-container">
+  <form [formGroup]="bookingForm" (ngSubmit)="submit()" class="booking-form">
+     <h2>Book Hotel</h2>
+  <input formControlName="fullName" placeholder="Full Name" />
+  <input formControlName="checkIn" type="date" />
+  <input formControlName="checkOut" type="date" />
+  <input formControlName="email" type="email" placeholder="Email" />
+  <input formControlName="guests" type="number"  placeholder="Enter Guest (minimum 1)"/>
+  <input formControlName="nights" type="number" placeholder="Enter Nights (minimum 1)" />
+  <input formControlName="roomType" placeholder="Room Type"/>
+  <input formControlName="rooms" type="number" placeholder="Which Room you want?" />
+  <textarea formControlName="specialRequests" placeholder="Special Requests"></textarea>
+  <button type="submit" [disabled]="bookingForm.invalid">Book Now</button>
+</form>
+</div>
