@@ -21,6 +21,7 @@ export class Register {
   faEyeSlash = faEyeSlash;
   router: any;
 
+
   constructor(
     private fb: FormBuilder,
     private registerService: RegisterService,
