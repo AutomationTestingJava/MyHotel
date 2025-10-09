@@ -1,88 +1,71 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
-import { BookingService } from './booking.service';
-import { BookingRequest } from './booking.model';
-import { ToastrService } from 'ngx-toastr';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 
 @Component({
   selector: 'app-booking-form',
   templateUrl: './booking-form.html',
-    standalone: true,
-    imports:[CommonModule,ReactiveFormsModule],
-  styleUrls: ['./booking-form.css']
+  styleUrls: ['./booking-form.css'],
+  standalone: true,
+  imports: [ReactiveFormsModule, CommonModule, HttpClientModule]
 })
 export class BookingForm implements OnInit {
   bookingForm!: FormGroup;
-  isLoading = false;
 
-  constructor(
-    private fb: FormBuilder,
-    private bookingService: BookingService,
-    private toastr: ToastrService,
-    private router: Router
-  ) {}
+  constructor(private fb: FormBuilder, private http: HttpClient) {}
 
   ngOnInit(): void {
-    this.initForm();
-  }
-
-  private initForm(): void {
     this.bookingForm = this.fb.group({
-      fullName: ['', [Validators.required, Validators.minLength(3)]],
-      checkIn: ['', Validators.required],
-      checkOut: ['', Validators.required],
+      full_name: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
+      check_in: ['', Validators.required],
+      check_out: ['', Validators.required],
       guests: [1, [Validators.required, Validators.min(1)]],
-      nights: [1, [Validators.required, Validators.min(1)]],
-      roomType: ['', Validators.required],
+      nights: [{ value: 1, disabled: true }, [Validators.required, Validators.min(1)]],
+      room_type: ['', Validators.required],
       rooms: [1, [Validators.required, Validators.min(1)]],
-      specialRequests: ['']
-    }, { validators: this.validateDates });
+      special_requests: ['', Validators.required]
+    });
+
+    this.bookingForm.get('check_in')?.valueChanges.subscribe(() => this.updateNights());
+    this.bookingForm.get('check_out')?.valueChanges.subscribe(() => this.updateNights());
   }
 
-  private validateDates(form: AbstractControl): ValidationErrors | null {
-    const checkIn = new Date(form.get('checkIn')?.value);
-    const checkOut = new Date(form.get('checkOut')?.value);
-    return checkOut > checkIn ? null : { dateInvalid: true };
-  }
+  updateNights(): void {
+    const checkIn = new Date(this.bookingForm.get('check_in')?.value);
+    const checkOut = new Date(this.bookingForm.get('check_out')?.value);
 
-  submit(): void {
-    if (this.isLoading) return;
-
-    if (this.bookingForm.invalid) {
-      this.bookingForm.markAllAsTouched();
-      this.toastr.error('Please correct the errors before submitting.');
-      return;
+    if (checkIn && checkOut && checkOut > checkIn) {
+      const diff = Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24));
+      this.bookingForm.get('nights')?.setValue(diff);
+    } else {
+      this.bookingForm.get('nights')?.setValue(1);
     }
-
-    const bookingData: BookingRequest = this.bookingForm.value;
-    this.isLoading = true;
-
-    this.bookingService.submitBooking(bookingData).subscribe({
-      next: () => {
-        this.toastr.success('Booking successful!');
-        this.resetForm();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        this.router.navigate(['/payment']);
-      },
-      error: err => {
-        const message = err?.error?.message || 'Booking failed. Please try again.';
-        this.toastr.error(message);
-      },
-      complete: () => {
-        this.isLoading = false;
-      }
-    });
   }
 
-  private resetForm(): void {
-    this.bookingForm.reset({
-      guests: 1,
-      nights: 1,
-      rooms: 1
-    });
+  onSubmit(): void {
+    if (this.bookingForm.valid) {
+      const rawData = this.bookingForm.getRawValue();
+
+      const bookingData = {
+        ...rawData,
+        special_requests: rawData.special_requests?.trim() || ''
+      };
+
+      this.http.post('http://localhost:3000/api/bookings', bookingData).subscribe({
+        next: () => {
+          alert('✅ Booking submitted successfully!');
+          this.bookingForm.reset();
+        },
+        error: (err: any) => {
+          console.error('Booking submission failed:', err);
+          alert('❌ Failed to submit booking. Please try again.');
+        }
+      });
+    } else {
+      this.bookingForm.markAllAsTouched();
+      alert('⚠️ Please correct the errors in the form before submitting.');
+    }
   }
 }

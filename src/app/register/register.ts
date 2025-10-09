@@ -6,7 +6,7 @@ import { RegisterService, RegisterPayload } from './user.service';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-signup',
   templateUrl: './register.html',

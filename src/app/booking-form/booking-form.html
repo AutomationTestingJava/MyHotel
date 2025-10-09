@@ -1,15 +1,69 @@
-<div class="booking-container">
-  <form [formGroup]="bookingForm" (ngSubmit)="submit()" class="booking-form">
-     <h2>Book Hotel</h2>
-  <input formControlName="fullName" placeholder="Full Name" />
-  <input formControlName="checkIn" type="date" />
-  <input formControlName="checkOut" type="date" />
-  <input formControlName="email" type="email" placeholder="Email" />
-  <input formControlName="guests" type="number"  placeholder="Enter Guest (minimum 1)"/>
-  <input formControlName="nights" type="number" placeholder="Enter Nights (minimum 1)" />
-  <input formControlName="roomType" placeholder="Room Type"/>
-  <input formControlName="rooms" type="number" placeholder="Which Room you want?" />
-  <textarea formControlName="specialRequests" placeholder="Special Requests"></textarea>
-  <button type="submit" [disabled]="bookingForm.invalid">Book Now</button>
+<form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" novalidate>
+  <!-- Full Name -->
+  <div class="mb-3">
+    <label for="full_name" class="form-label">Full Name</label>
+    <input type="text" class="form-control" id="full_name" formControlName="full_name" />
+    <div *ngIf="bookingForm.get('full_name')?.touched && bookingForm.get('full_name')?.invalid" class="text-danger">
+      Name is required (min 2 characters).
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" formControlName="email" />
+    <div *ngIf="bookingForm.get('email')?.touched && bookingForm.get('email')?.invalid" class="text-danger">
+      Valid email is required.
+    </div>
+  </div>
+
+  <!-- Check-In & Check-Out -->
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="check_in" class="form-label">Check-In</label>
+      <input type="date" class="form-control" id="check_in" formControlName="check_in" />
+    </div>
+    <div class="col-md-6 mb-3">
+      <label for="check_out" class="form-label">Check-Out</label>
+      <input type="date" class="form-control" id="check_out" formControlName="check_out" />
+    </div>
+  </div>
+
+  <!-- Guests -->
+  <div class="mb-3">
+    <label for="guests" class="form-label">Guests</label>
+    <input type="number" class="form-control" id="guests" formControlName="guests" min="1" />
+  </div>
+
+  <!-- Nights (auto-calculated) -->
+  <div class="mb-3">
+    <label for="nights" class="form-label">Nights</label>
+    <input type="number" class="form-control" id="nights" formControlName="nights"  />
+  </div>
+
+  <!-- Room Type -->
+  <div class="mb-3">
+    <label for="room_type" class="form-label">Room Type</label>
+    <select class="form-select" id="room_type" formControlName="room_type">
+      <option value="">Choose...</option>
+      <option value="Standard">Standard</option>
+      <option value="Deluxe">Deluxe</option>
+      <option value="Suite">Suite</option>
+    </select>
+  </div>
+
+  <!-- Rooms -->
+  <div class="mb-3">
+    <label for="rooms" class="form-label">Rooms</label>
+    <input type="number" class="form-control" id="rooms" formControlName="rooms" min="1" />
+  </div>
+
+  <!-- Special Requests -->
+  <div class="mb-3">
+    <label for="special_requests" class="form-label">Special Requests</label>
+    <textarea class="form-control" id="special_requests" formControlName="special_requests" rows="3" placeholder="Optional"></textarea>
+  </div>
+
+  <!-- Submit -->
+  <button type="submit" class="btn btn-primary">Book Now</button>
 </form>
-</div>
