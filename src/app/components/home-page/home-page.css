@@ -69,3 +69,16 @@ header {
 footer {
   font-size: 0.9rem;
 }
+.book-btn {
+  padding: 10px 20px;
+  background-color: #ffc400;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.book-btn:hover {
+  background-color: #b35100;
+}

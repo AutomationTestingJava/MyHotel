@@ -2,10 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { TravelSearch } from './home-page.model';
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-home-page',
-   imports: [CommonModule, ReactiveFormsModule],
+   imports: [CommonModule, ReactiveFormsModule,RouterLink],
   templateUrl: './home-page.html',
   styleUrls: ['./home-page.css']
 })

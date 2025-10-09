@@ -2,13 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-booking-form',
   templateUrl: './booking-form.html',
   styleUrls: ['./booking-form.css'],
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, HttpClientModule]
+  imports: [ReactiveFormsModule, CommonModule, HttpClientModule,RouterLink]
 })
 export class BookingForm implements OnInit {
   bookingForm!: FormGroup;

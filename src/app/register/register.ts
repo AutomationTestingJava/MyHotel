@@ -6,11 +6,11 @@ import { RegisterService, RegisterPayload } from './user.service';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ReactiveFormsModule } from '@angular/forms';
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-signup',
   templateUrl: './register.html',
-  imports:[CommonModule,ReactiveFormsModule,FontAwesomeModule],
+  imports:[CommonModule,ReactiveFormsModule,FontAwesomeModule,RouterLink],
   styleUrls: ['./register.css']
 })
 export class Register {

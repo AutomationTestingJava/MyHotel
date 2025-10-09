@@ -7,10 +7,11 @@ import { ToastrService } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-login',
   templateUrl: './login.html',
-  imports:[CommonModule,ReactiveFormsModule,FontAwesomeModule],
+  imports:[CommonModule,ReactiveFormsModule,FontAwesomeModule,RouterLink],
   styleUrls: ['./login.css']
 })
 export class Login {
